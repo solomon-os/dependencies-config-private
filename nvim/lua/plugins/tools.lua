@@ -39,7 +39,63 @@ return {
       terminal_cmd = vim.fn.expand "~/.local/bin/claude",
       split_width_percentage = 0.25,
     },
+    init = function()
+      -- Claude profiles: each one is a separate CLAUDE_CONFIG_DIR (own login, settings, history).
+      -- Add entries here to get more; `env = {}` means the default ~/.claude account.
+      local profiles = {
+        default = {},
+        assertive = { CLAUDE_CONFIG_DIR = vim.fn.expand "~/.claude-assertive" },
+      }
+      local order = { "default", "assertive" }
+      local current, current_skip = "default", false
+      local skip_flag = "--dangerously-skip-permissions"
+
+      local function use_profile(name, skip)
+        if not profiles[name] then
+          return vim.notify("Unknown Claude profile: " .. tostring(name), vim.log.levels.ERROR)
+        end
+        require("lazy").load { plugins = { "claudecode.nvim" } }
+        local terminal = require "claudecode.terminal"
+        if name ~= current or skip ~= current_skip then
+          terminal.close() -- a running session keeps its old account/flags, so end it first
+          terminal.setup(nil, vim.fn.expand "~/.local/bin/claude", profiles[name])
+          current, current_skip = name, skip
+        end
+        vim.notify("Claude profile: " .. name .. (skip and " (skip permissions)" or ""))
+        terminal.focus_toggle(nil, skip and skip_flag or nil)
+      end
+
+      -- :ClaudeProfile [name] [yolo]  -- "yolo" adds --dangerously-skip-permissions
+      vim.api.nvim_create_user_command("ClaudeProfile", function(args)
+        local name, flag = unpack(vim.split(args.args, "%s+", { trimempty = true }))
+        if name then
+          return use_profile(name, flag == "yolo")
+        end
+        local choices = {}
+        for _, n in ipairs(order) do
+          table.insert(choices, { name = n, skip = false, label = n })
+          table.insert(choices, { name = n, skip = true, label = n .. " (skip permissions)" })
+        end
+        vim.ui.select(choices, {
+          prompt = "Claude profile (current: " .. current .. ")",
+          format_item = function(c)
+            return c.label
+          end,
+        }, function(choice)
+          if choice then
+            use_profile(choice.name, choice.skip)
+          end
+        end)
+      end, {
+        nargs = "*",
+        complete = function(_, line)
+          return #vim.split(line, "%s+") > 2 and { "yolo" } or order
+        end,
+        desc = "Pick which Claude account/profile to run",
+      })
+    end,
     keys = {
+      { "<leader>aP", "<cmd>ClaudeProfile<cr>", desc = "Pick Claude profile (+ skip permissions)" },
       { "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
       { "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
       { "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },

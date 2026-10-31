@@ -25,7 +25,6 @@ return {
         "ruff",
         "sqlls",
         "solidity-ls",
-        "rust-analyzer",
         "codelldb",
         "clangd",
         "goimports",

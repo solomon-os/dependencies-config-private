@@ -5,7 +5,7 @@ local o = vim.o
 -- on the remote Mac's clipboard instead. Copy uses OSC 52; paste falls back
 -- to nvim's own register (most terminals refuse OSC 52 clipboard *reads*,
 -- which would otherwise make `p` hang).
-if vim.env.SSH_TTY then
+if vim.env.SSH_TTY or vim.env.TMUX then
   local osc52 = require("vim.ui.clipboard.osc52")
   local function paste()
     return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }

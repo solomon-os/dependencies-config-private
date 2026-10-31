@@ -1,5 +1,5 @@
--- Rust recommended settings
-vim.g.rustfmt_autosave = 1
+-- Conform formats Rust through the LSP; disable the legacy shell-based hook.
+vim.g.rustfmt_autosave = 0
 vim.g.rust_recommended_style = 1
 
 -- Rust-specific keymaps using rustaceanvim

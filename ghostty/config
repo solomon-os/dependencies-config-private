@@ -1,8 +1,8 @@
 font-family = "FiraCode Nerd Font Propo"
-font-size = 13
+font-size = 14
 font-thicken = true
 
-adjust-cell-height = 50%
+adjust-cell-height = 65%
 
 shell-integration = zsh
 

@@ -1,4 +1,4 @@
-local opencode_cmd = "opencode --port"
+local opencode_cmd = "opencode"
 
 ---@type snacks.terminal.Opts
 local opencode_terminal_opts = {
@@ -11,7 +11,8 @@ local opencode_terminal_opts = {
 return {
   {
     "nickjvandyke/opencode.nvim",
-    version = "*", -- Latest stable release
+    -- Tracks main for OpenCode v2 support (v1 is the "*" stable release)
+    branch = "main",
     init = function()
       ---@type opencode.Opts
       vim.g.opencode_opts = {
@@ -29,8 +30,6 @@ return {
       { "<leader>ot", function() require("snacks.terminal").toggle(opencode_cmd, opencode_terminal_opts) end, desc = "Toggle OpenCode terminal" },
       { "go", function() return require("opencode").operator("@this ") end, mode = { "n", "x" }, expr = true, desc = "Append range to OpenCode" },
       { "goo", function() return require("opencode").operator("@this ") .. "_" end, expr = true, desc = "Append line to OpenCode" },
-      { "<S-C-u>", function() require("opencode").command("session.half.page.up") end, desc = "Scroll OpenCode up" },
-      { "<S-C-d>", function() require("opencode").command("session.half.page.down") end, desc = "Scroll OpenCode down" },
     },
   },
 }

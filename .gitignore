@@ -6,3 +6,29 @@ awscliv2.pkg
 1password
 tanstack
 gcloud
+gocode
+gh
+opencode
+
+# Local service contexts can contain credentials.
+/nats/
+
+# Editor prompt history and databases are local state.
+/zed/prompts/
+
+# Credentials and private keys.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.creds
+
+# Local backups and editor swap files.
+*.bak
+*.swp
+*.swo
+.DS_Store
