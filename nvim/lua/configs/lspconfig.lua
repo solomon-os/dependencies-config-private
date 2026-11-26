@@ -112,9 +112,6 @@ vim.lsp.config("clangd", {
     -- Crucial flag for C++20 modules
     "--experimental-modules-support",
   },
-  init_options = {
-    fallbackFlags = { "-std=c++23" },
-  },
 })
 
 vim.lsp.config("solidity_ls_nomicfoundation", {

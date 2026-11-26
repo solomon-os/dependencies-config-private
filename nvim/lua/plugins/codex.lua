@@ -22,7 +22,15 @@ return {
       { "<leader>zP", "<cmd>CodexProfile<cr>", desc = "Pick Codex profile (+ yolo)" },
       { "<leader>zc", "<cmd>CodexFocus<cr>", desc = "Focus or hide Codex" },
       { "<leader>zb", "<cmd>CodexAdd<cr>", desc = "Add buffer to Codex" },
-      { "<leader>zs", "<cmd>CodexSendVisual<cr>", mode = "x", desc = "Send selection to Codex" },
+      {
+        "<leader>zs",
+        function()
+          vim.cmd("normal! \27") -- Clear the active Visual selection; '< and '> marks remain for Codex.
+          vim.cmd("CodexSendVisual")
+        end,
+        mode = "x",
+        desc = "Send selection to Codex",
+      },
       { "<leader>zr", "<cmd>CodexReview --uncommitted<cr>", desc = "Review uncommitted changes with Codex" },
       { "<leader>zd", "<cmd>CodexDiff<cr>", desc = "Show latest Codex diff" },
       { "<leader>zo", "<cmd>CodexContinue<cr>", desc = "Continue last Codex conversation" },
