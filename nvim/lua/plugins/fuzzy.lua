@@ -21,6 +21,7 @@ end
 
 local function theme_picker()
   local themes = {
+    "islands-dark",
     "gruvbox",
     "rose-pine",
     "tokyonight-storm",

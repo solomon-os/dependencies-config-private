@@ -1,5 +1,5 @@
 -- Default theme. Change this line, or use the theme picker (<leader>ft) to update it.
-local active_theme = "gruvbox"
+local active_theme = "catppuccin-mocha"
 
 -- Apply the selected theme once the UI is ready.
 vim.api.nvim_create_autocmd("UIEnter", {
@@ -10,6 +10,15 @@ vim.api.nvim_create_autocmd("UIEnter", {
 })
 
 return {
+  {
+    "vcraescu/islands-dark.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = false,
+      terminal_colors = true,
+    },
+  },
   {
     "ellisonleao/gruvbox.nvim",
     name = "gruvbox",

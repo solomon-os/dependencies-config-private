@@ -1,8 +1,10 @@
 local base_opts = {
   backend = "terminal",
+  -- Separate account homes can have stale background-server sockets.
   cmd = { "codex" },
   cwd = "root",
   focus_after_send = false,
+  terminal = { auto_close = false }, -- Keep startup errors visible.
 }
 
 return {
@@ -54,7 +56,7 @@ return {
         local codex = require "codex"
         local terminal = require "codex.terminal"
         local function start()
-          local cmd = { "codex" }
+          local cmd = vim.deepcopy(base_opts.cmd)
           if yolo then
             table.insert(cmd, "--yolo")
           end

@@ -30,13 +30,9 @@ vim.lsp.config("*", {
 vim.lsp.config("gopls", {
   settings = {
     gopls = {
-      ui = {
-        completion = {
-          completeUnimported = true,
-          usePlaceholders = false,
-          completeFunctionCalls = false,
-        },
-      },
+      completeUnimported = true,
+      usePlaceholders = false,
+      completeFunctionCalls = false,
       analyses = {
         unreachable = true,
         unusedvariable = true,
