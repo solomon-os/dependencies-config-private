@@ -45,8 +45,9 @@ return {
       local profiles = {
         default = {},
         assertive = { CLAUDE_CONFIG_DIR = vim.fn.expand "~/.claude-assertive" },
+        stabyl = { CLAUDE_CONFIG_DIR = vim.fn.expand "~/.claude-stabyl" },
       }
-      local order = { "default", "assertive" }
+      local order = { "default", "assertive", "stabyl" }
       local current, current_skip = "default", false
       local skip_flag = "--dangerously-skip-permissions"
 
