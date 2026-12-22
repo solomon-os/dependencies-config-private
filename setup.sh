@@ -22,7 +22,7 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$HOME/.foundry/bin:$
 log "apt packages"
 $SUDO apt-get update
 $SUDO apt-get install -y \
-  git curl wget unzip tar gzip build-essential pkg-config \
+  zsh git curl wget unzip tar gzip build-essential pkg-config \
   ripgrep fd-find fzf btop \
   golang-go python3 python3-pip python3-venv \
   clang clangd clang-format cppcheck cmake ninja-build gdb protobuf-compiler \
@@ -30,6 +30,23 @@ $SUDO apt-get install -y \
 
 # Ubuntu ships fd as `fdfind`; fzf-lua looks for `fd`.
 [ -e "$HOME/.local/bin/fd" ] || ln -s "$(command -v fdfind)" "$HOME/.local/bin/fd"
+
+# --- zsh + oh-my-zsh (before nvm, which edits ~/.zshrc) -----------------------
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  log "oh-my-zsh"
+  curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh |
+    KEEP_ZSHRC=yes sh -s -- --unattended
+fi
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  dir="$HOME/.oh-my-zsh/custom/plugins/$plugin"
+  [ -d "$dir" ] || git clone "https://github.com/zsh-users/$plugin" "$dir"
+done
+sed -i 's/^plugins=(git)$/plugins=(git zsh-autosuggestions zsh-syntax-highlighting)/' "$HOME/.zshrc"
+
+if [ "$(getent passwd "$(id -un)" | cut -d: -f7)" != "$(command -v zsh)" ]; then
+  log "default shell -> zsh"
+  $SUDO chsh -s "$(command -v zsh)" "$(id -un)"
+fi
 
 # --- Docker (Ubuntu packages) ------------------------------------------------
 if ! docker compose version >/dev/null 2>&1; then
@@ -139,7 +156,7 @@ nvim --headless "+Lazy! sync" +qa
 
 log "done. Remaining manual steps:"
 cat <<'EOF'
-  1. Log out and back in, so PATH and the docker group take effect.
+  1. Log out and back in, so zsh, PATH and the docker group take effect.
   2. In nvim, run :MasonInstallAll for the LSPs, formatters and debuggers.
   3. If tmux was already running, restart it (tmux kill-server closes all
      sessions).
