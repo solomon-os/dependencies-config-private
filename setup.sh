@@ -25,7 +25,7 @@ $SUDO apt-get install -y \
   git curl wget unzip tar gzip build-essential pkg-config \
   ripgrep fd-find fzf btop \
   golang-go python3 python3-pip python3-venv \
-  clang clangd clang-format cppcheck protobuf-compiler \
+  clang clangd clang-format cppcheck cmake ninja-build gdb protobuf-compiler \
   libevent-dev libncurses-dev bison # for building tmux
 
 # Ubuntu ships fd as `fdfind`; fzf-lua looks for `fd`.

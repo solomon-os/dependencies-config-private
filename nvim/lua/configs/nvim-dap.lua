@@ -49,6 +49,30 @@ for _, language in ipairs { "typescript", "javascript", "typescriptreact", "java
   }
 end
 
+-- C/C++: build with -g, then pick the binary to debug
+dap.adapters.codelldb = {
+  type = "server",
+  port = "${port}",
+  executable = {
+    command = "codelldb",
+    args = { "--port", "${port}" },
+  },
+}
+
+for _, language in ipairs { "c", "cpp" } do
+  dap.configurations[language] = {
+    {
+      type = "codelldb",
+      request = "launch",
+      name = "Launch executable",
+      program = function()
+        return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+      end,
+      cwd = "${workspaceFolder}",
+    },
+  }
+end
+
 dap.listeners.after.event_initialized["dapui_config"] = function()
   require("dapui").open()
 end

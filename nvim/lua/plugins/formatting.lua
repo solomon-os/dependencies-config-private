@@ -29,7 +29,7 @@ return {
     },
     opts = {
       formatters_by_ft = {
-        go = { "goimports_reviser", "golines", "gofumpt" },
+        go = { "goimports-reviser", "golines", "gofumpt" },
         javascript = js_formatters,
         typescript = js_formatters,
         javascriptreact = js_formatters,
